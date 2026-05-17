@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Voting Eligibility</title>
+
+<script>
+function validateForm() {
+
+    let name = document.getElementById("pname").value.trim();
+    let age = document.getElementById("page").value.trim();
+
+    let nameError = document.getElementById("nameError");
+    let ageError = document.getElementById("ageError");
+
+    nameError.innerHTML = "";
+    ageError.innerHTML = "";
+
+    let valid = true;
+
+    if (name === "") {
+        nameError.innerHTML = "Name cannot be empty";
+        valid = false;
+    }
+    else if (!/^[\sA-Za-z\s]+$/.test(name)) {
+        nameError.innerHTML = "Only letters allowed";
+        valid = false;
+    }
+
+    if (age === "") {
+        ageError.innerHTML = "Age cannot be empty";
+        valid = false;
+    }
+    else if (isNaN(age)) {
+        ageError.innerHTML = "Age must be a number";
+        valid = false;
+    }
+    else if (age <= 0) {
+        ageError.innerHTML = "Age must be positive";
+        valid = false;
+    }
+
+    return valid;
+}
+</script>
+</head>
+
+<body bgcolor="pink">
+
+<h2 align="center">Voting Eligibility Check</h2>
+
+<form action="vote" method="get" onsubmit="return validateForm()" align="center">
+
+    Name:
+    <input type="text" id="pname" name="pname">
+    <span id="nameError" style="color:red"></span>
+    <br><br>
+
+    Age:
+    <input type="text" id="page" name="page">
+    <span id="ageError" style="color:red"></span>
+    <br><br>
+
+    <input type="submit" value="Check Voting Eligibility">
+
+</form>
+
+</body>
+</html>
